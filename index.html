@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Lunar Master - Sua Lua de Nascimento">
+    <meta property="og:description" content="Descubra qual era a fase da lua no dia em que você nasceu!">
+    <meta property="og:image" content="lunarmaster.png">
+    <meta property="og:url" content="https://seusite.com">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Lunar Master Pro | Fases da Lua 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Lunar Master</h1>
+            <p id="current-date"></p>
+        </header>
+
+        <div class="ad-container">
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-SUA_ID" data-ad-slot="12345" data-ad-format="horizontal"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <section class="moon-display">
+            <div class="hemisphere-toggle">
+                <span id="hemisphere-label">Hemisfério Sul</span>
+                <button onclick="toggleHemisphere()" id="h-btn">🔄 Alterar</button>
+            </div>
+            <canvas id="moonCanvas" width="300" height="300"></canvas>
+            <h2 id="phase-name">Calculando...</h2>
+        </section>
+
+        <section class="status-grid">
+            <div class="status-card">
+                <span>Iluminação</span>
+                <strong id="lum-val">0%</strong>
+            </div>
+            <div class="status-card">
+                <span>Idade Lunar</span>
+                <strong id="age-val">0d</strong>
+            </div>
+            <div class="status-card">
+                <span>Próxima Cheia</span>
+                <strong id="next-full">--</strong>
+            </div>
+        </section>
+
+        <section class="activities">
+            <h3>Melhores Atividades</h3>
+            <div class="activity-cards">
+                <div class="a-card" id="act-pesca">🎣 Pesca: <span>--</span></div>
+                <div class="a-card" id="act-plantio">🌱 Plantio: <span>--</span></div>
+                <div class="a-card" id="act-foto">📷 Foto: <span>--</span></div>
+            </div>
+        </section>
+
+        <section class="status-grid">
+            <div class="status-card">
+                <span>Iluminação</span>
+                <strong id="lum-val">0%</strong>
+            </div>
+            <div class="status-card">
+                <span>Nascer da Lua</span>
+                <strong id="rise-val">--:--</strong>
+            </div>
+            <div class="status-card">
+                <span>Pôr da Lua</span>
+                <strong id="set-val">--:--</strong>
+            </div>
+            <div class="status-card">
+                <span>Idade</span>
+                <strong id="age-val">0d</strong>
+            </div>
+            <div class="status-card">
+                <span>Próxima Cheia</span>
+                <strong id="next-full">--</strong>
+            </div>
+        </section>
+
+        <section class="actions">
+            <button onclick="addCurrentToCalendar()" class="btn-calendar">📅 Avisar na Agenda</button>
+        </section>
+
+        <section class="calendar-section">
+            <h3>Calendário Lunar</h3>
+            <div class="calendar-controls">
+                <button onclick="changeMonth(-1)">◀</button>
+                <span id="month-year-label">Abril 2026</span>
+                <button onclick="changeMonth(1)">▶</button>
+            </div>
+            <div class="calendar-grid" id="calendar-grid">
+                </div>
+        </section>
+        
+        <section class="birth-lunar-finder">
+            <h3>Descubra sua Lua de Nascimento</h3>
+            <p class="subtitle">Qual fase da lua iluminava o céu quando você nasceu?</p>
+            
+            <div class="input-group">
+                <input type="date" id="birth-date-input" min="1920-01-01" max="2026-12-31">
+                <button onclick="calculateBirthMoon()">Descobrir</button>
+            </div>
+
+            <div id="birth-result-area" class="birth-result hidden">
+            <div class="card-export" id="capture-card">
+                <span class="card-brand">Lunar Master</span>
+                <div id="birth-moon-icon"></div>
+                <h4 id="birth-phase-name">Fase da Lua</h4>
+                <p id="birth-description"></p>
+            </div>
+            
+            <button onclick="shareOnWhatsApp()" class="btn-whatsapp">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="20" alt="Zap">
+                Compartilhar no Status
+            </button>
+            </div>
+        </section>
+
+        <section class="rare-events">
+            <h3>Eventos Imperdíveis 2026</h3>
+            <div id="events-container">
+                </div>
+        </section>
+
+        <div class="ad-container">
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-SUA_ID" data-ad-slot="67890" data-ad-format="horizontal"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <footer>
+            <div class="footer-links">
+                <a href="javascript:void(0)" onclick="openModal('sobre')">Sobre</a>
+                <a href="javascript:void(0)" onclick="openModal('privacidade')">Privacidade</a>
+                <a href="javascript:void(0)" onclick="openModal('contato')">Contato</a>
+                <a href="javascript:void(0)" onclick="openModal('faq')">FAQ</a>
+            </div>
+            <p class="copyright">&copy; 2026 Lunar Master - Eddy Dev</p>
+        </footer>
+    </div>
+
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-text"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

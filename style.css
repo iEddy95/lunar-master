@@ -1,0 +1,242 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background-color: #05070a; color: #e0e0e0; display: flex; justify-content: center; }
+.container { width: 100%; max-width: 720px; padding: 20px; text-align: center; background: radial-gradient(circle at top, #111421 0%, #05070a 100%); }
+
+.hemisphere-toggle { margin-bottom: 10px; font-size: 0.8rem; color: #888; }
+#h-btn { background: none; border: 1px solid #333; color: #fbc531; padding: 2px 8px; border-radius: 5px; cursor: pointer; }
+
+#moonCanvas { filter: drop-shadow(0 0 30px rgba(251, 197, 49, 0.15)); }
+#phase-name { margin-top: 10px; color: #fbc531; font-size: 1.6rem; }
+
+.status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 25px 0; }
+.status-card { background: rgba(255, 255, 255, 0.03); padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); }
+.status-card span { display: block; font-size: 0.65rem; color: #777; text-transform: uppercase; margin-bottom: 4px; }
+.status-card strong { font-size: 1rem; color: #fff; }
+
+.activities h3 { font-size: 1rem; text-align: left; margin-bottom: 10px; color: #888; }
+.activity-cards { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 25px; }
+.a-card { background: #161b22; padding: 12px; border-radius: 8px; text-align: left; font-size: 0.9rem; border-left: 4px solid #fbc531; }
+.a-card span { float: right; font-weight: bold; }
+
+.ad-container { margin: 20px 0; min-height: 90px; background: rgba(255,255,255,0.02); border-radius: 8px; }
+.btn-calendar { width: 100%; background: #fbc531; color: #000; border: none; padding: 18px; border-radius: 12px; font-weight: bold; font-size: 1rem; cursor: pointer; }
+
+.forecast-item { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #161b22; font-size: 0.9rem; }
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); }
+.modal-content { background: #0d1117; margin: 15% auto; padding: 25px; border: 1px solid #30363d; width: 85%; border-radius: 15px; color: #c9d1d9; }
+.calendar-section { margin: 30px 0; background: rgba(255, 255, 255, 0.02); padding: 15px; border-radius: 15px; }
+.calendar-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.calendar-controls button { background: none; border: 1px solid #333; color: #fbc531; padding: 5px 15px; border-radius: 5px; cursor: pointer; }
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.calendar-day {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.calendar-day:hover { border-color: #fbc531; }
+.calendar-day.today { background: #fbc531; color: #000; font-weight: bold; }
+
+.moon-icon-small {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-top: 4px;
+    background: #1e272e;
+    box-shadow: inset -3px 0px 0px #fbc531; /* Simulação visual da fase */
+}
+
+.rare-events {
+    margin: 30px 0;
+    text-align: left;
+}
+
+.rare-events h3 {
+    font-size: 1.1rem;
+    color: #888;
+    margin-bottom: 15px;
+}
+
+.event-card {
+    background: linear-gradient(145deg, #1a1c2c, #0d1117);
+    border: 1px solid rgba(251, 197, 49, 0.3);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.2s;
+}
+
+.event-card:hover {
+    transform: scale(1.02);
+    border-color: #fbc531;
+}
+
+.event-date {
+    background: #fbc531;
+    color: #000;
+    padding: 8px;
+    border-radius: 8px;
+    text-align: center;
+    min-width: 60px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    line-height: 1.2;
+}
+
+.event-info h4 {
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.event-info p {
+    color: #888;
+    font-size: 0.8rem;
+}
+
+/* Badge para evento que está perto */
+.badge-soon {
+    background: #eb4d4b;
+    color: #fff;
+    font-size: 0.6rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+.birth-lunar-finder {
+    margin: 40px 0;
+    padding: 25px;
+    background: #0d1117;
+    border-radius: 20px;
+    border: 1px dashed #333;
+}
+
+.subtitle { font-size: 0.85rem; color: #888; margin-bottom: 20px; }
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#birth-date-input {
+    flex: 1;
+    background: #161b22;
+    border: 1px solid #30363d;
+    color: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+.input-group button {
+    background: #fbc531;
+    border: none;
+    color: #000;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.birth-result.hidden { display: none; }
+
+.card-export {
+    background: linear-gradient(135deg, #1a1c2c 0%, #4a148c 100%);
+    padding: 30px;
+    border-radius: 15px;
+    position: relative;
+    border: 2px solid rgba(255,255,255,0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.card-brand {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+#birth-moon-icon {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+#birth-phase-name {
+    font-size: 1.8rem;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+#birth-description {
+    font-size: 0.9rem;
+    color: #e0e0e0;
+    font-style: italic;
+}
+
+.share-tip {
+    margin-top: 15px;
+    font-size: 0.75rem;
+    color: #fbc531;
+}
+
+.btn-whatsapp {
+    margin-top: 20px;
+    background-color: #25D366;
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    cursor: pointer;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    transition: 0.3s;
+}
+
+.btn-whatsapp:hover {
+    transform: translateY(-2px);
+    background-color: #128C7E;
+}
+
+.btn-whatsapp img {
+    filter: brightness(0) invert(1);
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 colunas para caber melhor os horários */
+    gap: 10px;
+    margin: 25px 0;
+}
+
+/* Opcional: fazer o último item (Próxima Cheia) ocupar as duas colunas */
+.status-card:last-child {
+    grid-column: span 2;
+}
